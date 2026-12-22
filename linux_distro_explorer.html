@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DistroDeck — Linux Distributions for Beginners & Experts</title>
+    <meta name="description" content="Explore and compare 33 curated Linux distributions for beginners and experts with Why this distro explanations, pricing badges, official download links, and side-by-side comparison.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310b981' stroke-width='2.2'%3E%3Crect x='2' y='4' width='20' height='16' rx='3'/%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M7 9l3 3-3 3m5 0h5'/%3E%3C/svg%3E">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#09090b',
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        body {
+            background-color: #09090b;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        /* Hide scrollbars on horizontal tag strip */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Glassmorphism card hover */
+        .distro-card {
+            background: rgba(24, 24, 27, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .distro-card:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="text-zinc-100 font-sans antialiased min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200 overflow-x-hidden">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-30 border-b border-zinc-800/80 bg-obsidian/80 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <!-- Clickable Brand Logo -->
+            <button type="button" onclick="resetToHome()" class="flex items-center gap-3 text-left min-w-0 cursor-pointer group" aria-label="DistroDeck Home">
+                <div class="w-9 h-9 shrink-0 rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
+                    <svg class="w-5 h-5 text-zinc-950" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <span class="block text-base sm:text-lg font-extrabold tracking-tight text-white leading-none truncate">DistroDeck</span>
+                    <span class="block font-mono text-[10px] text-zinc-400 tracking-wide mt-0.5 truncate">LINUX DISTRO EXPLORER</span>
+                </div>
+            </button>
+
+            <!-- Desktop Header Actions -->
+            <div class="hidden md:flex items-center gap-3">
+                <span class="inline-flex items-center gap-1.5 font-mono text-xs text-zinc-400 bg-zinc-900/90 border border-zinc-800 px-3 py-1.5 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span id="total-count-badge">33 Distros</span>
+                </span>
+                <button type="button" onclick="openCompareModal()" id="header-compare-btn" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-900 border border-zinc-700/80 text-zinc-300 hover:text-white hover:border-purple-500/60 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed" disabled>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                    <span>Compare (<span id="header-compare-count">0</span>)</span>
+                </button>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white cursor-pointer" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu">
+                <svg id="mobile-menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                <svg id="mobile-menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <nav id="mobile-menu" class="hidden md:hidden border-t border-zinc-800/80 bg-zinc-950/95 backdrop-blur-xl px-4 py-4 space-y-2" aria-label="Mobile navigation">
+            <button type="button" onclick="setCategory('all'); closeMobileMenu();" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-200 hover:bg-zinc-900">
+                <span>All Distributions</span>
+                <span class="font-mono text-xs text-zinc-400" id="mobile-count-all">33</span>
+            </button>
+            <button type="button" onclick="setCategory('Beginner'); closeMobileMenu();" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-emerald-300 hover:bg-zinc-900">
+                <span>For Beginners</span>
+                <span class="font-mono text-xs text-zinc-400" id="mobile-count-beginner">18</span>
+            </button>
+            <button type="button" onclick="setCategory('Expert'); closeMobileMenu();" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-cyan-300 hover:bg-zinc-900">
+                <span>For Experts</span>
+                <span class="font-mono text-xs text-zinc-400" id="mobile-count-expert">15</span>
+            </button>
+            <div class="pt-2 border-t border-zinc-800/80 flex items-center gap-2">
+                <button type="button" onclick="closeMobileMenu(); openCompareModal();" id="mobile-compare-btn" class="flex-1 py-2.5 px-3.5 rounded-xl text-xs font-semibold bg-purple-600/20 border border-purple-500/40 text-purple-200 disabled:opacity-40" disabled>
+                    Compare (<span id="mobile-compare-count">0</span>)
+                </button>
+                <button type="button" onclick="closeMobileMenu(); openTermsModal();" class="py-2.5 px-3.5 rounded-xl text-xs font-semibold bg-zinc-900 border border-zinc-800 text-zinc-300">
+                    Terms
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 min-w-0">
+
+        <!-- Hero Section -->
+        <section class="text-center max-w-3xl mx-auto mb-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 font-mono text-[11px] font-medium mb-4">
+                <span>Curated Directory</span>
+                <span class="text-zinc-600">•</span>
+                <span>Beginners to Kernel Hackers</span>
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-4">
+                Find the right <span class="bg-gradient-to-r from-emerald-400 via-cyan-400 to-purple-400 bg-clip-text text-transparent">Linux distribution</span> for your workflow
+            </h1>
+            <p class="text-sm sm:text-base text-zinc-400 leading-relaxed">
+                Explore curated Linux distributions with clear <span class="text-zinc-200 font-medium">"Why this distro?"</span> explanations, pricing badges, official download links, and side-by-side comparisons.
+            </p>
+        </section>
+
+        <!-- Search & Filter Controls -->
+        <section id="directory-controls" class="space-y-4 mb-8 min-w-0">
+            <!-- Search Bar -->
+            <div class="relative max-w-2xl mx-auto">
+                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                    <svg class="w-4 h-4 text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </div>
+                <input
+                    id="search-input"
+                    type="text"
+                    placeholder="Search by name, base, package manager, desktop, or use case"
+                    class="w-full pl-11 pr-10 py-3.5 rounded-2xl bg-zinc-900/90 border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/15 transition-all"
+                >
+                <button type="button" id="clear-search-btn" onclick="clearSearch()" class="hidden absolute inset-y-0 right-0 pr-4 flex items-center text-zinc-500 hover:text-zinc-300 cursor-pointer" aria-label="Clear search">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- Category Tabs & Quick Tags -->
+            <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 pt-2 min-w-0">
+                <!-- Category Tabs -->
+                <div class="inline-flex p-1 rounded-2xl bg-zinc-900/90 border border-zinc-800/90 w-full md:w-auto shrink-0">
+                    <button type="button" onclick="setCategory('all')" data-cat="all" class="cat-tab flex-1 md:flex-none px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-zinc-800 text-white shadow cursor-pointer">
+                        All <span class="ml-1 font-mono text-[11px] opacity-70" id="count-all">33</span>
+                    </button>
+                    <button type="button" onclick="setCategory('Beginner')" data-cat="Beginner" class="cat-tab flex-1 md:flex-none px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-zinc-400 hover:text-emerald-300 cursor-pointer">
+                        Beginners <span class="ml-1 font-mono text-[11px] opacity-70" id="count-beginner">18</span>
+                    </button>
+                    <button type="button" onclick="setCategory('Expert')" data-cat="Expert" class="cat-tab flex-1 md:flex-none px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-zinc-400 hover:text-cyan-300 cursor-pointer">
+                        Experts <span class="ml-1 font-mono text-[11px] opacity-70" id="count-expert">15</span>
+                    </button>
+                </div>
+
+                <!-- Quick Tags (wrapped cleanly on mobile to prevent horizontal scroll) -->
+                <div class="flex items-center flex-wrap gap-2 w-full md:w-auto min-w-0">
+                    <span class="text-[11px] font-mono text-zinc-500 uppercase tracking-wider shrink-0 mr-1">Tags:</span>
+                    <button type="button" onclick="toggleTag('Windows-like')" data-tag="Windows-like" class="tag-chip px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-900/80 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-600 transition-all cursor-pointer">Windows-like</button>
+                    <button type="button" onclick="toggleTag('Rolling Release')" data-tag="Rolling Release" class="tag-chip px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-900/80 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-600 transition-all cursor-pointer">Rolling Release</button>
+                    <button type="button" onclick="toggleTag('Lightweight')" data-tag="Lightweight" class="tag-chip px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-900/80 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-600 transition-all cursor-pointer">Lightweight</button>
+                    <button type="button" onclick="toggleTag('Gaming')" data-tag="Gaming" class="tag-chip px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-900/80 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-600 transition-all cursor-pointer">Gaming</button>
+                    <button type="button" onclick="toggleTag('Security')" data-tag="Security" class="tag-chip px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-900/80 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-600 transition-all cursor-pointer">Security</button>
+                    <button type="button" onclick="toggleTag('Enterprise')" data-tag="Enterprise" class="tag-chip px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-900/80 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-600 transition-all cursor-pointer">Enterprise</button>
+                    <button type="button" onclick="toggleTag('Immutable/Atomic')" data-tag="Immutable/Atomic" class="tag-chip px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-900/80 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-600 transition-all cursor-pointer">Immutable/Atomic</button>
+                    <button type="button" onclick="toggleTag('No Systemd')" data-tag="No Systemd" class="tag-chip px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-900/80 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-600 transition-all cursor-pointer">No Systemd</button>
+                    <button type="button" onclick="toggleTag('Arch-based')" data-tag="Arch-based" class="tag-chip px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-900/80 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-600 transition-all cursor-pointer">Arch-based</button>
+                    <button type="button" onclick="toggleTag('Debian/Ubuntu')" data-tag="Debian/Ubuntu" class="tag-chip px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-900/80 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-600 transition-all cursor-pointer">Debian/Ubuntu</button>
+                </div>
+            </div>
+
+            <!-- Active Results Meta Bar -->
+            <div class="flex items-center justify-between gap-2 text-xs text-zinc-500 font-mono px-1">
+                <span id="results-status">Showing 33 distributions</span>
+                <button type="button" id="reset-filters-btn" onclick="resetAllFilters()" class="hidden text-emerald-400 hover:text-emerald-300 underline underline-offset-4 transition-colors cursor-pointer">
+                    Reset all filters
+                </button>
+            </div>
+        </section>
+
+        <!-- Error Banner -->
+        <div id="error-banner" role="alert" class="hidden mb-6 p-4 rounded-2xl bg-rose-950/50 border border-rose-500/40 text-rose-200 text-sm flex items-center justify-between gap-3">
+            <span id="error-banner-message">An unexpected error occurred while rendering the directory.</span>
+            <button type="button" onclick="resetToHome()" class="shrink-0 px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-xs font-semibold text-rose-100 cursor-pointer">Reload View</button>
+        </div>
+
+        <!-- Custom 404 / Route Fallback View -->
+        <section id="not-found-view" class="hidden text-center py-16 px-5 rounded-3xl border border-zinc-800 bg-zinc-900/50 max-w-xl mx-auto">
+            <p class="font-mono text-xs uppercase tracking-widest text-rose-400 mb-2">Error 404</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">Distribution or route not found</h2>
+            <p id="not-found-path" class="font-mono text-xs text-zinc-400 bg-zinc-950/80 border border-zinc-800 rounded-xl px-3 py-2 mb-5 break-all"></p>
+            <button type="button" onclick="resetToHome()" class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-zinc-950 transition-colors cursor-pointer">
+                Return to DistroDeck
+            </button>
+        </section>
+
+        <!-- Distro Cards Grid -->
+        <section id="distro-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></section>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden text-center py-16 px-4 rounded-3xl border border-dashed border-zinc-800 bg-zinc-900/30">
+            <div class="w-12 h-12 mx-auto mb-4 rounded-2xl bg-zinc-800/80 flex items-center justify-center text-zinc-400">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+            <h2 class="text-lg font-bold text-white mb-1">No matching distributions found</h2>
+            <p class="text-sm text-zinc-400 mb-5">Try clearing your search query or toggling off a quick tag.</p>
+            <button type="button" onclick="resetAllFilters()" class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 transition-colors cursor-pointer">
+                Show All Distributions
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-zinc-800/80 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500 font-mono">
+            <span>&copy; 2026 DistroDeck. All rights reserved.</span>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <button type="button" onclick="resetToHome()" class="text-zinc-400 hover:text-white transition-colors cursor-pointer">Directory</button>
+                <button type="button" onclick="openCompareModal()" class="text-zinc-400 hover:text-purple-300 transition-colors cursor-pointer">Compare</button>
+                <button type="button" onclick="openTermsModal()" class="text-zinc-400 hover:text-emerald-400 underline underline-offset-4 transition-colors cursor-pointer">
+                    Terms of Service
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Compare Dock -->
+    <div id="compare-dock" class="fixed bottom-4 left-4 right-4 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 z-40 hidden items-center justify-between sm:justify-start gap-2.5 px-4 py-3 rounded-2xl bg-zinc-900/95 border border-purple-500/40 shadow-2xl shadow-purple-950/50 backdrop-blur-xl max-w-full sm:max-w-[95vw]">
+        <div id="compare-dock-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar min-w-0"></div>
+        <div class="flex items-center gap-2 shrink-0">
+            <div class="h-6 w-px bg-zinc-700"></div>
+            <button type="button" onclick="openCompareModal()" id="dock-compare-btn" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-purple-600 hover:bg-purple-500 text-white transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                Compare
+            </button>
+            <button type="button" onclick="clearCompare()" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer" title="Clear selection" aria-label="Clear compare selection">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Details Modal -->
+    <div id="details-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" onclick="if(event.target===this) closeDetailsModal()">
+        <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-zinc-900 border border-zinc-700/80 shadow-2xl p-6 sm:p-8" id="details-modal-content"></div>
+    </div>
+
+    <!-- Comparison Modal -->
+    <div id="compare-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" onclick="if(event.target===this) closeCompareModal()">
+        <div class="w-full max-w-5xl max-h-[90vh] overflow-y-auto rounded-3xl bg-zinc-900 border border-zinc-700/80 shadow-2xl p-6 sm:p-8">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h2 class="text-xl font-bold text-white">Side-by-Side Comparison</h2>
+                    <p class="text-xs font-mono text-zinc-400 mt-0.5">Comparing selected Linux distributions</p>
+                </div>
+                <button type="button" onclick="closeCompareModal()" class="p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer" aria-label="Close comparison">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div id="compare-table-container" class="overflow-x-auto"></div>
+        </div>
+    </div>
+
+    <!-- Terms of Service Modal -->
+    <div id="terms-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" onclick="if(event.target===this) closeTermsModal()">
+        <div class="w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-3xl bg-zinc-900 border border-zinc-700/80 shadow-2xl p-6 sm:p-8">
+            <div class="flex items-center justify-between mb-6 pb-4 border-b border-zinc-800">
+                <div>
+                    <h2 class="text-xl font-bold text-white">Terms of Service</h2>
+                    <p class="text-xs font-mono text-zinc-400 mt-0.5">Last updated: December 2026</p>
+                </div>
+                <button type="button" onclick="closeTermsModal()" class="p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer" aria-label="Close Terms of Service">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="space-y-4 text-sm text-zinc-300 leading-relaxed">
+                <div>
+                    <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-400 mb-1">1. Acceptance of Terms</h3>
+                    <p>By accessing and using DistroDeck, you agree to be bound by these Terms of Service. If you do not agree with any part of these terms, please do not use this directory.</p>
+                </div>
+                <div>
+                    <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-400 mb-1">2. Informational Purpose Only</h3>
+                    <p>DistroDeck is an independent, curated directory provided for informational and comparison purposes only. We do not host, distribute, or modify any Linux ISO images or software packages.</p>
+                </div>
+                <div>
+                    <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-400 mb-1">3. Third-Party Links &amp; Downloads</h3>
+                    <p>All download and website links redirect to external official project pages. We are not responsible for the content, availability, licensing, pricing changes, or security of third-party websites or software.</p>
+                </div>
+                <div>
+                    <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-400 mb-1">4. Trademarks &amp; Attribution</h3>
+                    <p>All Linux distribution names, descriptions, and references are the property of their respective owners and maintainers. Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries.</p>
+                </div>
+                <div>
+                    <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-400 mb-1">5. Disclaimer of Warranty</h3>
+                    <p>This website is provided "as is" without warranties of any kind. Always verify ISO checksums and system requirements directly on the official distribution website before installing an operating system.</p>
+                </div>
+            </div>
+            <div class="mt-6 pt-4 border-t border-zinc-800 flex justify-end">
+                <button type="button" onclick="closeTermsModal()" class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-zinc-950 transition-colors cursor-pointer">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" role="status" aria-live="polite" class="fixed top-20 right-4 z-50 hidden px-4 py-2.5 rounded-xl bg-zinc-800 border border-zinc-700 text-xs font-medium text-white shadow-xl max-w-[calc(100vw-2rem)]"></div>
+
+    <script>
+        // --- Curated Dataset (33 Distributions: 18 Beginners, 15 Experts) ---
+        const distros = [
+            // ========================
+            // 18 BEGINNERS / FRIENDLY
+            // ========================
+            {
+                id: 'linux-mint',
+                name: 'Linux Mint',
+                category: 'Beginner',
+                base: 'Ubuntu / Debian',
+                packageManager: 'APT / Flatpak',
+                desktop: 'Cinnamon',
+                releaseModel: 'Fixed LTS',
+                ram: '4 GB RAM',
+                why: 'Pick Linux Mint if you want the smoothest, most stress-free escape from Windows—it feels immediately familiar, stays rock-solid, and skips forced Snap packages.',
+                tags: ['Windows-like', 'Debian/Ubuntu'],
+                bestUseCase: 'Everyday desktop computing, office work, and seamless migration from Windows.',
+                pros: ['Extremely familiar desktop layout (Cinnamon)', 'Zero telemetry or forced Snap packages', 'Built-in Timeshift backup tool for easy rollbacks', 'Friendly, welcoming community forums'],
+                cons: ['Packages can lag behind cutting-edge releases', 'Conservative visual design compared to GNOME/KDE'],
+                website: 'https://linuxmint.com',
+                downloadUrl: 'https://linuxmint.com/download.php',
+                accent: 'emerald'
+            },
+            {
+                id: 'ubuntu',
+                name: 'Ubuntu',
+                category: 'Beginner',
+                base: 'Debian',
+                packageManager: 'APT / Snap',
+                desktop: 'GNOME (26.04 LTS)',
+                releaseModel: 'Fixed LTS',
+                ram: '6 GB RAM',
+                why: 'Pick Ubuntu for universal compatibility and the largest Linux community on earth—nearly every tutorial, driver guide, and commercial app targets Ubuntu first.',
+                tags: ['Debian/Ubuntu', 'Gaming'],
+                bestUseCase: 'General desktop use, software development, and maximum third-party hardware/software compatibility.',
+                pros: ['Unmatched online documentation and community answers', 'Officially supported by Steam, Docker, VS Code, and major vendors', 'Predictable 5-year LTS security updates'],
+                cons: ['Heavy reliance on Snap packages can slow app launch slightly', 'Higher RAM footprint than Xfce-based distros'],
+                website: 'https://ubuntu.com',
+                downloadUrl: 'https://ubuntu.com/download/desktop',
+                pricing: 'Free (Pro Tier)',
+                pricingNote: 'Free for personal desktop use. Optional Ubuntu Pro subscription for extended 10-year security & enterprise support.',
+                accent: 'emerald'
+            },
+            {
+                id: 'zorin-os',
+                name: 'Zorin OS',
+                category: 'Beginner',
+                base: 'Ubuntu / Debian',
+                packageManager: 'APT / Flatpak / Snap',
+                desktop: 'Custom GNOME',
+                releaseModel: 'Fixed LTS',
+                ram: '4 GB RAM (2 GB Lite)',
+                why: 'Pick Zorin OS if you want maximum visual polish out of the box with a one-click layout switcher that mimics Windows or macOS effortlessly.',
+                tags: ['Windows-like', 'Lightweight', 'Debian/Ubuntu'],
+                bestUseCase: 'First-time Linux users wanting a refined, modern look that mimics Windows or macOS.',
+                pros: ['Built-in Zorin Appearance app switches layouts in one click', 'Windows app support helper (Wine/Bottles integration)', 'Lite edition breathes new life into older PCs'],
+                cons: ['Extra desktop layouts require the paid Pro tier', 'Slower major version update cadence than Fedora'],
+                website: 'https://zorin.com/os',
+                downloadUrl: 'https://zorin.com/os/download/',
+                pricing: 'Freemium ($48 Pro)',
+                pricingNote: 'Core & Lite editions are free. Paid Pro tier ($48 one-time) unlocks extra macOS/Windows layouts and bundled apps.',
+                accent: 'emerald'
+            },
+            {
+                id: 'pop-os',
+                name: 'Pop!_OS',
+                category: 'Beginner',
+                base: 'Ubuntu / Debian',
+                packageManager: 'APT / Flatpak',
+                desktop: 'COSMIC (Rust)',
+                releaseModel: 'Fixed LTS',
+                ram: '4 GB RAM',
+                why: 'Pick Pop!_OS for its blazing Rust-based COSMIC desktop, built-in keyboard auto-tiling, and dedicated Nvidia ISO that works without driver headaches.',
+                tags: ['Debian/Ubuntu', 'Gaming'],
+                bestUseCase: 'Gaming, AI/ML workloads, programming, and productivity with Nvidia graphics.',
+                pros: ['Dedicated Nvidia ISO works immediately without manual driver hunting', 'COSMIC desktop offers smooth optional auto-tiling', 'Flatpak-first software store without Snap bloat'],
+                cons: ['Less Windows-like out of the box than Mint or Zorin', 'Still rooted in Ubuntu LTS base cycles'],
+                website: 'https://pop.system76.com',
+                downloadUrl: 'https://pop.system76.com/',
+                accent: 'emerald'
+            },
+            {
+                id: 'elementary-os',
+                name: 'elementary OS',
+                category: 'Beginner',
+                base: 'Ubuntu / Debian',
+                packageManager: 'APT / Flatpak',
+                desktop: 'Pantheon',
+                releaseModel: 'Fixed LTS',
+                ram: '4 GB RAM',
+                why: 'Pick elementary OS if you love macOS aesthetics and want a calm, minimalist, privacy-respecting desktop designed with cohesive craftsmanship.',
+                tags: ['Debian/Ubuntu'],
+                bestUseCase: 'Users who love macOS design philosophy and want a distraction-free, minimalist desktop.',
+                pros: ['Stunning, cohesive UI with crisp typography and animations', 'Curated AppCenter with pay-what-you-can indie apps', 'Strong privacy defaults and minimal clutter'],
+                cons: ['Minimal customization without third-party tweaks', 'Strict design philosophy may feel restrictive to power users'],
+                website: 'https://elementary.io',
+                downloadUrl: 'https://elementary.io/',
+                pricing: 'Pay-What-You-Can',
+                pricingNote: 'Suggested donation on download, but you can enter $0 to download completely free.',
+                accent: 'emerald'
+            },
+            {
+                id: 'fedora-workstation',
+                name: 'Fedora Workstation',
+                category: 'Beginner',
+                base: 'Independent (RPM)',
+                packageManager: 'DNF / Flatpak',
+                desktop: 'GNOME',
+                releaseModel: 'Fixed (~6 months)',
+                ram: '4 GB RAM',
+                why: 'Pick Fedora for the sweet spot between stability and modernity—fresh kernels, Red Hat engineering, pure GNOME, and Flatpak defaults.',
+                tags: ['Gaming'],
+                bestUseCase: 'Developers, open-source enthusiasts, and users wanting newer software without rolling-release instability.',
+                pros: ['Fresh Linux kernels and toolchains every 6 months', 'Clean, unmodified upstream GNOME experience', 'Strong Wayland, PipeWire, and SELinux security defaults'],
+                cons: ['Requires enabling RPM Fusion for proprietary codecs and Nvidia drivers', '6-month upgrade cycle requires more frequent major updates than LTS'],
+                website: 'https://fedoraproject.org/workstation',
+                downloadUrl: 'https://fedoraproject.org/workstation/download',
+                accent: 'emerald'
+            },
+            {
+                id: 'mx-linux',
+                name: 'MX Linux',
+                category: 'Beginner',
+                base: 'Debian Stable',
+                packageManager: 'APT / Flatpak',
+                desktop: 'Xfce',
+                releaseModel: 'Fixed',
+                ram: '2 GB RAM',
+                why: 'Pick MX Linux to breathe fast, dependable life into older laptops—it pairs Debian Stable reliability with super handy graphical MX Tools.',
+                tags: ['Lightweight', 'Debian/Ubuntu'],
+                bestUseCase: 'Older hardware, low-RAM laptops, and users who want speed and dependability.',
+                pros: ['Runs snappily on just 2 GB of RAM', 'Included MX Tools simplify snapshots, drivers, and system repair', 'Rock-solid Debian Stable foundation'],
+                cons: ['Default Xfce theme looks slightly dated compared to Zorin or Pop!_OS', 'Uses SysVinit by default (systemd optional), which can confuse some guides'],
+                website: 'https://mxlinux.org',
+                downloadUrl: 'https://mxlinux.org/download-links/',
+                accent: 'emerald'
+            },
+            {
+                id: 'kubuntu',
+                name: 'Kubuntu',
+                category: 'Beginner',
+                base: 'Ubuntu / Debian',
+                packageManager: 'APT / Snap / Flatpak',
+                desktop: 'KDE Plasma',
+                releaseModel: 'Fixed LTS',
+                ram: '4 GB RAM',
+                why: 'Pick Kubuntu if you want Ubuntu’s huge ecosystem paired with KDE Plasma—a gorgeous, endlessly customizable desktop that feels naturally Windows-like.',
+                tags: ['Windows-like', 'Debian/Ubuntu'],
+                bestUseCase: 'Users who want Windows-like familiarity with deep visual customization on an Ubuntu base.',
+                pros: ['KDE Plasma offers unmatched theming and widget flexibility', 'Full compatibility with Ubuntu software and tutorials', 'Modern Wayland support and crisp HiDPI scaling'],
+                cons: ['Ships with Snap packages enabled by default', 'KDE settings panel can feel dense for absolute minimalists'],
+                website: 'https://kubuntu.org',
+                downloadUrl: 'https://kubuntu.org/getkubuntu/',
+                accent: 'emerald'
+            },
+            {
+                id: 'xubuntu',
+                name: 'Xubuntu',
+                category: 'Beginner',
+                base: 'Ubuntu / Debian',
+                packageManager: 'APT / Snap',
+                desktop: 'Xfce',
+                releaseModel: 'Fixed LTS',
+                ram: '2 GB RAM',
+                why: 'Pick Xubuntu for a fast, classic, no-nonsense Ubuntu flavor that stays snappy on older PCs without sacrificing stability or software access.',
+                tags: ['Lightweight', 'Debian/Ubuntu'],
+                bestUseCase: 'Older desktops, modest laptops, and fans of traditional low-distraction workspaces.',
+                pros: ['Low CPU and memory overhead via Xfce', 'Rock-solid Ubuntu LTS stability and support', 'Highly predictable, traditional desktop workflow'],
+                cons: ['Minimalist aesthetics compared to KDE or GNOME', 'Still includes Ubuntu Snap integration'],
+                website: 'https://xubuntu.org',
+                downloadUrl: 'https://xubuntu.org/download/',
+                accent: 'emerald'
+            },
+            {
+                id: 'lubuntu',
+                name: 'Lubuntu',
+                category: 'Beginner',
+                base: 'Ubuntu / Debian',
+                packageManager: 'APT / Snap',
+                desktop: 'LXQt',
+                releaseModel: 'Fixed LTS',
+                ram: '1–2 GB RAM',
+                why: 'Pick Lubuntu when you have very low-RAM or aging hardware that modern operating systems struggle to run—LXQt keeps things remarkably nimble.',
+                tags: ['Lightweight', 'Debian/Ubuntu'],
+                bestUseCase: 'Reviving very old laptops, netbooks, and minimal virtual machines.',
+                pros: ['Extremely low RAM and disk footprint', 'Full access to Ubuntu repositories', 'Simple, familiar taskbar layout'],
+                cons: ['Basic visual polish and fewer animations', 'Limited built-in customization compared to KDE Plasma'],
+                website: 'https://lubuntu.me',
+                downloadUrl: 'https://lubuntu.me/downloads/',
+                accent: 'emerald'
+            },
+            {
+                id: 'linux-lite',
+                name: 'Linux Lite',
+                category: 'Beginner',
+                base: 'Ubuntu LTS',
+                packageManager: 'APT / Flatpak',
+                desktop: 'Custom Xfce',
+                releaseModel: 'Fixed LTS',
+                ram: '2 GB RAM',
+                why: 'Pick Linux Lite if you are a Windows refugee on modest hardware who wants the gentlest possible onboarding with helpful Welcome tools.',
+                tags: ['Windows-like', 'Lightweight', 'Debian/Ubuntu'],
+                bestUseCase: 'Former Windows users seeking a fast, lightweight, zero-intimidation desktop.',
+                pros: ['Includes Lite Tweaks and Lite Software helpers', 'Fast performance on older dual-core machines', 'Very gentle learning curve with Windows-style shortcuts'],
+                cons: ['Smaller community than Linux Mint or Ubuntu', 'Visual style prioritizes simplicity over modern flair'],
+                website: 'https://www.linuxliteos.com',
+                downloadUrl: 'https://www.linuxliteos.com/download.php',
+                accent: 'emerald'
+            },
+            {
+                id: 'bazzite',
+                name: 'Bazzite',
+                category: 'Beginner',
+                base: 'Fedora Atomic',
+                packageManager: 'rpm-ostree / Flatpak',
+                desktop: 'KDE / GNOME',
+                releaseModel: 'Immutable / Atomic',
+                ram: '8 GB RAM',
+                why: 'Pick Bazzite for a bulletproof, console-like Linux gaming rig—it brings Steam Gaming Mode, Nvidia/AMD drivers, and atomic rollbacks out of the box.',
+                tags: ['Gaming', 'Immutable/Atomic'],
+                bestUseCase: 'PC gamers, living-room HTPCs, and handheld gaming PCs (ROG Ally, Legion Go, Steam Deck).',
+                pros: ['Immutable OS makes it nearly impossible to break with updates', 'Includes Steam Gaming Mode, Lutris, and gaming tweaks preconfigured', 'Easy rollback if an update ever misbehaves'],
+                cons: ['Installing system-level packages works differently than traditional distros', 'Larger disk footprint for atomic image layers'],
+                website: 'https://bazzite.gg',
+                downloadUrl: 'https://bazzite.gg/#image-picker',
+                accent: 'emerald'
+            },
+            {
+                id: 'nobara',
+                name: 'Nobara Linux',
+                category: 'Beginner',
+                base: 'Fedora',
+                packageManager: 'DNF / Flatpak',
+                desktop: 'KDE / GNOME',
+                releaseModel: 'Fixed / Semi-Rolling',
+                ram: '8 GB RAM',
+                why: 'Pick Nobara if you want Fedora tailored specifically for gaming and content creation—pre-tweaked kernels, OBS patches, codecs, and Wine dependencies are already done.',
+                tags: ['Gaming'],
+                bestUseCase: 'Gamers, streamers, and video editors who want maximum out-of-the-box performance.',
+                pros: ['Kernel patched for low latency and gaming responsiveness', 'Proprietary media codecs and GPU drivers handled easily', 'Includes OBS, Proton, and DaVinci Resolve fixes'],
+                cons: ['Smaller maintainer team than official Fedora', 'Major upgrades require following Nobara-specific sync tools'],
+                website: 'https://nobaraproject.org',
+                downloadUrl: 'https://nobaraproject.org/download.html',
+                accent: 'emerald'
+            },
+            {
+                id: 'manjaro',
+                name: 'Manjaro Linux',
+                category: 'Beginner',
+                base: 'Arch',
+                packageManager: 'Pacman / Pamac / AUR',
+                desktop: 'KDE / Xfce / GNOME',
+                releaseModel: 'Curated Rolling',
+                ram: '4 GB RAM',
+                why: 'Pick Manjaro if you want Arch Linux speed and AUR access without the CLI install—it adds a graphical installer, driver manager, and a safety delay on updates.',
+                tags: ['Rolling Release', 'Arch-based', 'Gaming'],
+                bestUseCase: 'Beginners and intermediates curious about Arch without wanting to build from scratch.',
+                pros: ['Graphical Manjaro Hardware Detection (MHWD) simplifies drivers', 'Pamac software center makes AUR browsing approachable', 'Curated update buffer catches major upstream bugs'],
+                cons: ['Delayed repos can occasionally cause version mismatches with AUR packages', 'Arch purists prefer vanilla Arch or EndeavourOS'],
+                website: 'https://manjaro.org',
+                downloadUrl: 'https://manjaro.org/products/download/x86',
+                accent: 'emerald'
+            },
+            {
+                id: 'biglinux',
+                name: 'BigLinux',
+                category: 'Beginner',
+                base: 'Manjaro / Arch',
+                packageManager: 'Pacman / Pamac / AUR',
+                desktop: 'KDE Plasma',
+                releaseModel: 'Curated Rolling',
+                ram: '4 GB RAM',
+                why: 'Pick BigLinux for a remarkably polished Manjaro/KDE experience packed with smart defaults, the Big Driver Manager, and effortless layout presets.',
+                tags: ['Rolling Release', 'Arch-based', 'Windows-like'],
+                bestUseCase: 'Users wanting a richly preconfigured, beginner-friendly Arch-based KDE desktop.',
+                pros: ['Big Store and Big Driver Manager make setup effortless', 'Choose between Windows, macOS, or Unity-like layouts instantly', 'Strong Btrfs snapshot integration out of the box'],
+                cons: ['Smaller English-speaking community than mainstream distros', 'Lots of preinstalled tweaks can feel busy to minimalists'],
+                website: 'https://www.biglinux.com.br',
+                downloadUrl: 'https://www.biglinux.com.br/#download',
+                accent: 'emerald'
+            },
+            {
+                id: 'anduinos',
+                name: 'AnduinOS',
+                category: 'Beginner',
+                base: 'Ubuntu / Debian',
+                packageManager: 'APT / Flatpak',
+                desktop: 'Custom GNOME',
+                releaseModel: 'Fixed LTS',
+                ram: '4 GB RAM',
+                why: 'Pick AnduinOS if you want an ultra-clean, familiar Windows 10/11-style GNOME layout on top of Ubuntu reliability without any clutter or telemetry.',
+                tags: ['Windows-like', 'Debian/Ubuntu'],
+                bestUseCase: 'Windows 10/11 users transitioning to Linux who want a sleek, modern taskbar experience.',
+                pros: ['Clean, crisp Windows 11-inspired UX powered by GNOME', 'Built on familiar Ubuntu base with Flatpak ready', 'Lightweight feel without unnecessary bloatware'],
+                cons: ['Relatively new project with a smaller community', 'Less deep customization than full KDE Plasma'],
+                website: 'https://www.anduinos.com',
+                downloadUrl: 'https://www.anduinos.com/',
+                accent: 'emerald'
+            },
+            {
+                id: 'solus',
+                name: 'Solus',
+                category: 'Beginner',
+                base: 'Independent',
+                packageManager: 'eopkg / Flatpak',
+                desktop: 'Budgie / Plasma / GNOME',
+                releaseModel: 'Curated Rolling',
+                ram: '4 GB RAM',
+                why: 'Pick Solus for a fast, independent rolling release built exclusively for home desktops—every Friday update is curated for speed, gaming, and daily polish.',
+                tags: ['Rolling Release', 'Gaming'],
+                bestUseCase: 'Home desktop users wanting a snappy, independent, install-once rolling release.',
+                pros: ['Home of the sleek, fast Budgie desktop environment', 'Curated rolling model keeps breakage very low', 'Fast boot times and cohesive desktop defaults'],
+                cons: ['Smaller native repository than Debian or Arch (Flatpak fills gaps)', 'Focused solely on desktop rather than servers'],
+                website: 'https://getsol.us',
+                downloadUrl: 'https://getsol.us/download/',
+                accent: 'emerald'
+            },
+            {
+                id: 'chimeraos',
+                name: 'ChimeraOS',
+                category: 'Beginner',
+                base: 'Arch (Immutable)',
+                packageManager: 'Flatpak / Image-based',
+                desktop: 'Steam Big Picture',
+                releaseModel: 'Immutable / Atomic',
+                ram: '8 GB RAM',
+                why: 'Pick ChimeraOS to turn any gaming PC into a plug-and-play living-room console—it boots straight into a couch-friendly Steam experience with zero desktop fuss.',
+                tags: ['Gaming', 'Immutable/Atomic', 'Arch-based'],
+                bestUseCase: 'Couch gaming, living-room HTPCs, and dedicated TV gaming consoles.',
+                pros: ['Boots directly into Steam Gaming Mode with controller navigation', 'Web UI makes adding non-Steam games and ROMs easy', 'Immutable updates keep your console reliable'],
+                cons: ['Not designed as a general-purpose desktop workstation', 'Limited system-level tinkering compared to standard Arch'],
+                website: 'https://chimeraos.org',
+                downloadUrl: 'https://chimeraos.org/download/',
+                accent: 'emerald'
+            },
+
+            // ==========================================
+            // 16 EXPERTS / POWER-USER / SPECIALIZED
+            // ==========================================
+            {
+                id: 'arch-linux',
+                name: 'Arch Linux',
+                category: 'Expert',
+                base: 'Independent',
+                packageManager: 'Pacman / AUR',
+                desktop: 'DIY / None by default',
+                releaseModel: 'Rolling',
+                ram: '512 MB+ RAM',
+                why: 'Pick Arch Linux for total DIY control, bleeding-edge software, the unmatched AUR, and the best documentation in computing: the Arch Wiki.',
+                tags: ['Rolling Release', 'Lightweight', 'Arch-based'],
+                bestUseCase: 'Power users who want complete control, deep Linux knowledge, and access to the Arch User Repository.',
+                pros: ['Unrivaled Arch Wiki documentation', 'AUR gives instant access to nearly every Linux app ever packaged', 'Zero bloat—only install exactly what you need'],
+                cons: ['Manual CLI installation requires reading and understanding the wiki', 'Rolling updates occasionally require manual intervention'],
+                website: 'https://archlinux.org',
+                downloadUrl: 'https://archlinux.org/download/',
+                accent: 'cyan'
+            },
+            {
+                id: 'cachyos',
+                name: 'CachyOS',
+                category: 'Expert',
+                base: 'Arch',
+                packageManager: 'Pacman / AUR',
+                desktop: 'KDE / Hyprland / DIY',
+                releaseModel: 'Rolling',
+                ram: '2–4 GB RAM',
+                why: 'Pick CachyOS if you want Arch Linux supercharged—CPU-optimized (x86-64-v3/v4) repositories and custom kernels deliver blistering desktop and gaming responsiveness.',
+                tags: ['Rolling Release', 'Gaming', 'Arch-based'],
+                bestUseCase: 'Gamers and enthusiasts wanting Arch bleeding-edge power with maximum hardware throughput.',
+                pros: ['CPU-optimized repositories (x86-64-v3/v4) boost snappiness', 'Custom BORE kernel scheduler improves frame pacing', 'Smooth graphical installer compared to vanilla Arch'],
+                cons: ['Still requires comfort with rolling-release maintenance', 'Smaller community than vanilla Arch'],
+                website: 'https://cachyos.org',
+                downloadUrl: 'https://cachyos.org/download/',
+                accent: 'cyan'
+            },
+            {
+                id: 'endeavouros',
+                name: 'EndeavourOS',
+                category: 'Expert',
+                base: 'Arch',
+                packageManager: 'Pacman / yay (AUR)',
+                desktop: 'KDE / i3 / Hyprland',
+                releaseModel: 'Rolling',
+                ram: '2–4 GB RAM',
+                why: 'Pick EndeavourOS when you want genuine, minimal, terminal-centric Arch Linux without spending an hour on the manual CLI installation.',
+                tags: ['Rolling Release', 'Arch-based', 'Lightweight'],
+                bestUseCase: 'Power users and learners wanting a clean, near-vanilla Arch system installed in 10 minutes.',
+                pros: ['Friendly graphical installer sets up pure Arch + yay (AUR helper)', 'Minimal bloat and active, welcoming forums', 'Easy choice of tiling WMs (i3, Sway) or full DEs'],
+                cons: ['Expects you to use the terminal for updates and maintenance', 'Still carries rolling-release responsibility'],
+                website: 'https://endeavouros.com',
+                downloadUrl: 'https://endeavouros.com/#Download',
+                accent: 'cyan'
+            },
+            {
+                id: 'debian',
+                name: 'Debian',
+                category: 'Expert',
+                base: 'Independent',
+                packageManager: 'APT / dpkg',
+                desktop: 'Multiple / Minimal CLI',
+                releaseModel: 'Fixed Stable',
+                ram: '1–2 GB RAM',
+                why: 'Pick Debian as the universal bedrock OS—its legendary stability, strict freedom principles, and minimal footprint power countless servers and power-user desktops.',
+                tags: ['Lightweight', 'Security', 'Enterprise', 'Debian/Ubuntu'],
+                bestUseCase: 'Servers, homelabs, mission-critical workstations, and minimalists who hate surprises.',
+                pros: ['Industry-standard stability—updates rarely break anything', 'Supports nearly every CPU architecture', 'Ultra-minimal netinst installer for custom builds'],
+                cons: ['Stable branch ships older software versions', 'Less hand-holding than Ubuntu or Mint for proprietary firmware'],
+                website: 'https://www.debian.org',
+                downloadUrl: 'https://www.debian.org/distrib/',
+                accent: 'cyan'
+            },
+            {
+                id: 'opensuse',
+                name: 'openSUSE Tumbleweed / Leap',
+                category: 'Expert',
+                base: 'Independent (RPM)',
+                packageManager: 'Zypper / Flatpak',
+                desktop: 'KDE / GNOME',
+                releaseModel: 'Rolling / Fixed',
+                ram: '4 GB RAM',
+                why: 'Pick openSUSE for the safest rolling release available—combining automated openQA testing, Btrfs/Snapper boot rollbacks, and powerful YaST admin tools.',
+                tags: ['Rolling Release', 'Security', 'Enterprise', 'Immutable/Atomic'],
+                bestUseCase: 'Power users and sysadmins wanting fresh rolling packages paired with enterprise rollback safety.',
+                pros: ['Snapper + Btrfs auto-snapshots let you boot back if an update fails', 'YaST centralizes system administration cleanly', 'First-class KDE Plasma integration'],
+                cons: ['YaST and Zypper feel unfamiliar to Debian/Arch veterans', 'Codec setup requires adding the Packman repository'],
+                website: 'https://www.opensuse.org',
+                downloadUrl: 'https://get.opensuse.org/',
+                accent: 'cyan'
+            },
+            {
+                id: 'gentoo-linux',
+                name: 'Gentoo Linux',
+                category: 'Expert',
+                base: 'Independent (Source)',
+                packageManager: 'Portage (emerge)',
+                desktop: 'DIY / Source-based',
+                releaseModel: 'Rolling',
+                ram: '2 GB+ (More to compile)',
+                why: 'Pick Gentoo if you want surgical, compiler-level control—compile your entire OS from source using Portage and USE flags to strip out everything you don’t need.',
+                tags: ['Rolling Release', 'Lightweight', 'No Systemd'],
+                bestUseCase: 'Kernel hackers, enthusiasts, and users wanting exact optimization over every package.',
+                pros: ['USE flags let you customize features at compile time', 'Learn Linux internals at the deepest possible level', 'Supports both OpenRC and systemd'],
+                cons: ['Compiling large apps (browsers, kernels) takes significant time', 'Steepest learning curve of mainstream rolling distros'],
+                website: 'https://www.gentoo.org',
+                downloadUrl: 'https://www.gentoo.org/downloads/',
+                accent: 'cyan'
+            },
+            {
+                id: 'nixos',
+                name: 'NixOS',
+                category: 'Expert',
+                base: 'Independent',
+                packageManager: 'Nix',
+                desktop: 'Declarative Config',
+                releaseModel: 'Atomic / Rolling',
+                ram: '4 GB RAM',
+                why: 'Pick NixOS to define your entire operating system in a single reproducible config file—get atomic upgrades, instant boot rollbacks, and the massive Nixpkgs repo.',
+                tags: ['Rolling Release', 'Immutable/Atomic'],
+                bestUseCase: 'DevOps engineers, developers, and tinkerers who want reproducible, bulletproof system states.',
+                pros: ['If an update breaks, reboot into the previous generation instantly', 'Clone your exact desktop/server config across multiple machines', 'Largest package repository in the Linux ecosystem (Nixpkgs)'],
+                cons: ['Must learn the Nix functional configuration language', 'Non-standard filesystem layout breaks some prebuilt binaries'],
+                website: 'https://nixos.org',
+                downloadUrl: 'https://nixos.org/download/',
+                accent: 'cyan'
+            },
+            {
+                id: 'void-linux',
+                name: 'Void Linux',
+                category: 'Expert',
+                base: 'Independent',
+                packageManager: 'XBPS',
+                desktop: 'DIY / Xfce / Minimal',
+                releaseModel: 'Rolling',
+                ram: '512 MB+ RAM',
+                why: 'Pick Void Linux for a fast, minimalist, independent rolling release that replaces systemd with the ultra-clean runit init system and the snappy XBPS package manager.',
+                tags: ['Rolling Release', 'Lightweight', 'No Systemd'],
+                bestUseCase: 'Minimalists and UNIX purists seeking a systemd-free, rock-solid rolling OS.',
+                pros: ['Blazing-fast XBPS package manager and runit boot times', 'Supports both glibc and musl libc builds', 'Stable rolling cadence with minimal breakage'],
+                cons: ['Smaller package repo and community than Arch or Debian', 'Requires manual CLI setup and reading the Void Handbook'],
+                website: 'https://voidlinux.org',
+                downloadUrl: 'https://voidlinux.org/download/',
+                accent: 'cyan'
+            },
+            {
+                id: 'artix-linux',
+                name: 'Artix Linux',
+                category: 'Expert',
+                base: 'Arch',
+                packageManager: 'Pacman / AUR',
+                desktop: 'KDE / Xfce / DIY',
+                releaseModel: 'Rolling',
+                ram: '1 GB+ RAM',
+                why: 'Pick Artix Linux if you love Arch Linux speed, Pacman, and the AUR—but strictly refuse systemd, choosing OpenRC, runit, s6, or dinit instead.',
+                tags: ['Rolling Release', 'Arch-based', 'No Systemd', 'Lightweight'],
+                bestUseCase: 'Arch enthusiasts who prefer traditional, modular init systems over systemd.',
+                pros: ['Full choice of OpenRC, runit, s6, or dinit init systems', 'Compatible with most Arch knowledge and packages', 'Clean, lightweight resource footprint'],
+                cons: ['Some AUR/Arch packages assume systemd is present', 'Smaller community for troubleshooting init-specific quirks'],
+                website: 'https://artixlinux.org',
+                downloadUrl: 'https://artixlinux.org/download.php',
+                accent: 'cyan'
+            },
+            {
+                id: 'alpine-linux',
+                name: 'Alpine Linux',
+                category: 'Expert',
+                base: 'Independent (musl)',
+                packageManager: 'APK',
+                desktop: 'Minimal CLI / DIY',
+                releaseModel: 'Fixed / Edge',
+                ram: '128 MB+ RAM',
+                why: 'Pick Alpine Linux for containers, routers, and razor-thin security installs—built with musl libc and BusyBox, a base install weighs just a few megabytes.',
+                tags: ['Lightweight', 'Security', 'No Systemd', 'Enterprise'],
+                bestUseCase: 'Docker containers, cloud microservices, embedded devices, and ultra-minimal servers.',
+                pros: ['Tiny attack surface and blazingly fast APK package manager', 'Uses OpenRC instead of systemd', 'The de facto standard base image for modern Docker containers'],
+                cons: ['musl libc can cause compatibility issues with proprietary glibc binaries', 'Not intended as a plug-and-play desktop OS'],
+                website: 'https://alpinelinux.org',
+                downloadUrl: 'https://alpinelinux.org/downloads/',
+                accent: 'cyan'
+            },
+            {
+                id: 'kali-linux',
+                name: 'Kali Linux',
+                category: 'Expert',
+                base: 'Debian',
+                packageManager: 'APT',
+                desktop: 'Xfce',
+                releaseModel: 'Rolling',
+                ram: '4 GB RAM',
+                why: 'Pick Kali Linux when you need the industry-standard offensive security, penetration testing, and digital forensics toolkit with 600+ tools ready out of the box.',
+                tags: ['Rolling Release', 'Security', 'Debian/Ubuntu'],
+                bestUseCase: 'Cybersecurity professionals, ethical hackers, and CTF players (best run in a VM or live USB).',
+                pros: ['Massive suite of preconfigured security and recon tools', 'Custom kernel patched for wireless packet injection', 'Supports stealth Undercover Mode (looks like Windows)'],
+                cons: ['Not designed or hardened to be used as a daily-driver desktop OS', 'Overwhelming toolset for users outside infosec'],
+                website: 'https://www.kali.org',
+                downloadUrl: 'https://www.kali.org/get-kali/',
+                accent: 'cyan'
+            },
+            {
+                id: 'parrot-os',
+                name: 'Parrot Security OS',
+                category: 'Expert',
+                base: 'Debian',
+                packageManager: 'APT',
+                desktop: 'MATE',
+                releaseModel: 'Rolling',
+                ram: '2–4 GB RAM',
+                why: 'Pick Parrot OS if you want a full penetration-testing and privacy toolkit that is lighter than Kali and actually practical to use as a daily-driver desktop.',
+                tags: ['Rolling Release', 'Security', 'Lightweight', 'Debian/Ubuntu'],
+                bestUseCase: 'Security researchers, developers, and privacy-focused users wanting a lightweight daily OS.',
+                pros: ['Lighter on RAM and smoother on older laptops than Kali', 'Includes Home Edition without pentesting tools', 'Built-in AnonSurf anonymization module'],
+                cons: ['Smaller community and fewer tutorials than Kali Linux', 'MATE desktop feels classic rather than flashy'],
+                website: 'https://www.parrotsec.org',
+                downloadUrl: 'https://www.parrotsec.org/download/',
+                accent: 'cyan'
+            },
+            {
+                id: 'tails',
+                name: 'Tails',
+                category: 'Expert',
+                base: 'Debian',
+                packageManager: 'APT (Live Amnesic)',
+                desktop: 'GNOME',
+                releaseModel: 'Live USB / Fixed',
+                ram: '2 GB RAM',
+                why: 'Pick Tails for absolute anonymity—it runs purely from a live USB, routes 100% of internet traffic through Tor, and wipes RAM clean the moment you unplug.',
+                tags: ['Security', 'Immutable/Atomic', 'Debian/Ubuntu'],
+                bestUseCase: 'Journalists, activists, whistleblowers, and anyone needing strong anti-forensic privacy.',
+                pros: ['Leaves zero trace on the host computer by default', 'Forces all network connections securely through Tor', 'Encrypted Persistent Storage optional for trusted files'],
+                cons: ['Not meant for permanent installation or heavy gaming/media', 'Tor routing naturally reduces browsing speed'],
+                website: 'https://tails.net',
+                downloadUrl: 'https://tails.net/install/',
+                accent: 'cyan'
+            },
+            {
+                id: 'qubes-os',
+                name: 'Qubes OS',
+                category: 'Expert',
+                base: 'Xen / Fedora',
+                packageManager: 'DNF / APT (Qubes)',
+                desktop: 'Xfce (Isolated VMs)',
+                releaseModel: 'Fixed',
+                ram: '16 GB RAM',
+                why: 'Pick Qubes OS for extreme, hardware-enforced compartmentalization—every browser, email, and work task runs in its own isolated Xen virtual machine.',
+                tags: ['Security', 'Immutable/Atomic'],
+                bestUseCase: 'High-risk security professionals, researchers, and privacy advocates demanding maximum isolation.',
+                pros: ['If one VM is hacked, your other workspaces remain completely safe', 'Color-coded window borders clearly show trust levels', 'Supports disposable VMs for opening risky files'],
+                cons: ['High RAM and CPU requirements (requires VT-x/VT-d virtualization)', 'Steep learning curve and not suitable for GPU gaming'],
+                website: 'https://www.qubes-os.org',
+                downloadUrl: 'https://www.qubes-os.org/downloads/',
+                accent: 'cyan'
+            },
+            {
+                id: 'slackware',
+                name: 'Slackware',
+                category: 'Expert',
+                base: 'Independent',
+                packageManager: 'pkgtools / slackpkg',
+                desktop: 'KDE / Xfce / DIY',
+                releaseModel: 'Fixed (Slow)',
+                ram: '1 GB+ RAM',
+                why: 'Pick Slackware to experience the oldest surviving Linux distro—pure, unmodified UNIX-like simplicity with zero hand-holding and minimal automation.',
+                tags: ['No Systemd', 'Lightweight'],
+                bestUseCase: 'Linux historians, purists, and sysadmins who want transparent, classic UNIX administration.',
+                pros: ['Teaches you how Linux truly works under the hood', 'Uses BSD-style init scripts without systemd', 'Extraordinarily stable once configured'],
+                cons: ['No automatic dependency resolution in core pkgtools', 'Very slow major release cycle'],
+                website: 'http://www.slackware.com',
+                downloadUrl: 'http://www.slackware.com/getslack/',
+                accent: 'cyan'
+            },
+            {
+                id: 'rocky-linux',
+                name: 'Rocky Linux',
+                category: 'Expert',
+                base: 'RHEL Rebuild',
+                packageManager: 'DNF / RPM',
+                desktop: 'GNOME / Server CLI',
+                releaseModel: 'Fixed Enterprise LTS',
+                ram: '2–4 GB RAM',
+                why: 'Pick Rocky Linux for free, enterprise-grade 1:1 binary compatibility with Red Hat Enterprise Linux—built to run mission-critical production servers for a decade.',
+                tags: ['Enterprise', 'Security'],
+                bestUseCase: 'Enterprise servers, cloud infrastructure, DevOps labs, and corporate RHEL replacements.',
+                pros: ['10-year lifecycle stability and security patching', 'Drop-in binary compatibility with RHEL and CentOS workloads', 'Backed by the Rocky Enterprise Software Foundation'],
+                cons: ['Older desktop packages prioritize stability over bleeding-edge features', 'Not tailored for casual home gaming or newest consumer hardware'],
+                website: 'https://rockylinux.org',
+                downloadUrl: 'https://rockylinux.org/download',
+                pricing: 'Free (Paid Support)',
+                pricingNote: 'The OS is 100% free. Optional commercial enterprise support is available via third-party vendors (e.g., CIQ).',
+                accent: 'cyan'
+            }
+        ];
+
+        // --- App State ---
+        const state = {
+            category: 'all',
+            activeTags: new Set(),
+            search: '',
+            compareList: [],
+            notFoundPath: null
+        };
+
+        function showErrorBanner(msg) {
+            const banner = document.getElementById('error-banner');
+            const text = document.getElementById('error-banner-message');
+            if (banner && text) {
+                text.textContent = msg;
+                banner.classList.remove('hidden');
+            }
+        }
+
+        function hideErrorBanner() {
+            const banner = document.getElementById('error-banner');
+            if (banner) banner.classList.add('hidden');
+        }
+
+        // --- Mobile Menu Controls ---
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const btn = document.getElementById('mobile-menu-btn');
+            const openIcon = document.getElementById('mobile-menu-icon-open');
+            const closeIcon = document.getElementById('mobile-menu-icon-close');
+            const isHidden = menu.classList.contains('hidden');
+            menu.classList.toggle('hidden', !isHidden);
+            openIcon.classList.toggle('hidden', isHidden);
+            closeIcon.classList.toggle('hidden', !isHidden);
+            btn.setAttribute('aria-expanded', String(isHidden));
+        }
+
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const btn = document.getElementById('mobile-menu-btn');
+            const openIcon = document.getElementById('mobile-menu-icon-open');
+            const closeIcon = document.getElementById('mobile-menu-icon-close');
+            menu.classList.add('hidden');
+            openIcon.classList.remove('hidden');
+            closeIcon.classList.add('hidden');
+            btn.setAttribute('aria-expanded', 'false');
+        }
+
+        function resetToHome() {
+            state.notFoundPath = null;
+            document.getElementById('not-found-view').classList.add('hidden');
+            document.getElementById('directory-controls').classList.remove('hidden');
+            hideErrorBanner();
+            closeMobileMenu();
+            if (window.location.hash && window.location.hash !== '#') {
+                try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (_) {}
+            }
+            resetAllFilters();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- Toast Helper (No alert/confirm) ---
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2600);
+        }
+
+        // --- Filter Logic ---
+        function getFilteredDistros() {
+            return distros.filter(d => {
+                if (state.category !== 'all' && d.category !== state.category) {
+                    return false;
+                }
+                if (state.activeTags.size > 0) {
+                    for (const tag of state.activeTags) {
+                        if (!d.tags.includes(tag)) return false;
+                    }
+                }
+                if (state.search) {
+                    const haystack = [
+                        d.name,
+                        d.base,
+                        d.packageManager,
+                        d.desktop,
+                        d.releaseModel,
+                        d.why,
+                        d.bestUseCase,
+                        d.category,
+                        ...d.tags
+                    ].join(' ').toLowerCase();
+                    if (!haystack.includes(state.search)) return false;
+                }
+                return true;
+            });
+        }
+
+        function setCategory(cat) {
+            state.category = cat;
+            document.querySelectorAll('.cat-tab').forEach(btn => {
+                const isActive = btn.dataset.cat === cat;
+                btn.classList.toggle('bg-zinc-800', isActive);
+                btn.classList.toggle('text-white', isActive);
+                btn.classList.toggle('shadow', isActive);
+                btn.classList.toggle('text-zinc-400', !isActive);
+            });
+            renderGrid();
+        }
+
+        function toggleTag(tag) {
+            if (state.activeTags.has(tag)) {
+                state.activeTags.delete(tag);
+            } else {
+                state.activeTags.add(tag);
+            }
+            document.querySelectorAll('.tag-chip').forEach(btn => {
+                const active = state.activeTags.has(btn.dataset.tag);
+                if (active) {
+                    btn.classList.add('bg-emerald-500/15', 'border-emerald-500/50', 'text-emerald-300');
+                    btn.classList.remove('bg-zinc-900/80', 'border-zinc-800', 'text-zinc-400');
+                } else {
+                    btn.classList.remove('bg-emerald-500/15', 'border-emerald-500/50', 'text-emerald-300');
+                    btn.classList.add('bg-zinc-900/80', 'border-zinc-800', 'text-zinc-400');
+                }
+            });
+            renderGrid();
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('search-input');
+            input.value = '';
+            state.search = '';
+            document.getElementById('clear-search-btn').classList.add('hidden');
+            renderGrid();
+        }
+
+        function resetAllFilters() {
+            state.category = 'all';
+            state.activeTags.clear();
+            state.search = '';
+            document.getElementById('search-input').value = '';
+            document.getElementById('clear-search-btn').classList.add('hidden');
+            document.querySelectorAll('.tag-chip').forEach(btn => {
+                btn.classList.remove('bg-emerald-500/15', 'border-emerald-500/50', 'text-emerald-300');
+                btn.classList.add('bg-zinc-900/80', 'border-zinc-800', 'text-zinc-400');
+            });
+            setCategory('all');
+        }
+
+        // --- Render Cards ---
+        function renderGrid() {
+            try {
+                hideErrorBanner();
+                if (state.notFoundPath) {
+                    document.getElementById('distro-grid').innerHTML = '';
+                    document.getElementById('empty-state').classList.add('hidden');
+                    document.getElementById('directory-controls').classList.add('hidden');
+                    const nf = document.getElementById('not-found-view');
+                    document.getElementById('not-found-path').textContent = `Requested view: ${state.notFoundPath}`;
+                    nf.classList.remove('hidden');
+                    return;
+                }
+
+                const grid = document.getElementById('distro-grid');
+                const emptyState = document.getElementById('empty-state');
+                const resultsStatus = document.getElementById('results-status');
+                const resetBtn = document.getElementById('reset-filters-btn');
+
+                const filtered = getFilteredDistros();
+                const hasActiveFilters = state.category !== 'all' || state.activeTags.size > 0 || state.search !== '';
+
+                resultsStatus.textContent = `Showing ${filtered.length} distribution${filtered.length === 1 ? '' : 's'}`;
+                resetBtn.classList.toggle('hidden', !hasActiveFilters);
+
+                if (filtered.length === 0) {
+                    grid.innerHTML = '';
+                    emptyState.classList.remove('hidden');
+                    return;
+                }
+                emptyState.classList.add('hidden');
+
+                grid.innerHTML = filtered.map(d => {
+                    const isBeginner = d.category === 'Beginner';
+                    const badgeClass = isBeginner
+                        ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                        : 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30';
+                    const borderHover = isBeginner
+                        ? 'hover:border-emerald-500/40'
+                        : 'hover:border-cyan-500/40';
+                    const isCompared = state.compareList.includes(d.id);
+                    const pricingBadge = d.pricing
+                        ? `<span title="${d.pricingNote || d.pricing}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold border bg-amber-500/15 text-amber-300 border-amber-500/35">
+                               <span>$</span>${d.pricing}
+                           </span>`
+                        : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-medium border bg-zinc-800/80 text-zinc-400 border-zinc-700/70">
+                               Free
+                           </span>`;
+
+                    return `
+                        <article class="distro-card rounded-2xl border border-zinc-800/90 ${borderHover} p-5 flex flex-col h-full min-w-0">
+                            <!-- Header Row -->
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <div class="min-w-0">
+                                    <div class="flex items-center flex-wrap gap-2">
+                                        <h2 class="text-lg font-bold text-white tracking-tight break-words">${d.name}</h2>
+                                        ${pricingBadge}
+                                    </div>
+                                    <p class="font-mono text-xs text-zinc-400 mt-0.5 break-words">${d.base}</p>
+                                </div>
+                                <span class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold border ${badgeClass}">
+                                    <span class="w-1.5 h-1.5 rounded-full ${isBeginner ? 'bg-emerald-400' : 'bg-cyan-400'}"></span>
+                                    ${d.category}
+                                </span>
+                            </div>
+
+                            <!-- Why This Distro Highlight Box -->
+                            <div class="mb-4 p-3.5 rounded-xl border ${isBeginner ? 'bg-emerald-950/20 border-emerald-500/20' : 'bg-cyan-950/20 border-cyan-500/20'} flex-1">
+                                <span class="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider mb-1 ${isBeginner ? 'text-emerald-400' : 'text-cyan-400'}">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                                    Why this distro?
+                                </span>
+                                <p class="text-xs sm:text-[13px] text-zinc-200 leading-relaxed">
+                                    ${d.why}
+                                </p>
+                            </div>
+
+                            <!-- Technical Specs Grid -->
+                            <div class="grid grid-cols-2 gap-2 mb-4 p-3 rounded-xl bg-obsidian/60 border border-zinc-800/80 font-mono text-[11px]">
+                                <div class="min-w-0">
+                                    <span class="block text-zinc-500 uppercase text-[10px]">Release</span>
+                                    <span class="text-zinc-200 font-medium break-words">${d.releaseModel}</span>
+                                </div>
+                                <div class="min-w-0">
+                                    <span class="block text-zinc-500 uppercase text-[10px]">Pkg Mgr</span>
+                                    <span class="text-zinc-200 font-medium break-words">${d.packageManager}</span>
+                                </div>
+                                <div class="col-span-2 pt-1.5 mt-0.5 border-t border-zinc-800/70 min-w-0">
+                                    <span class="block text-zinc-500 uppercase text-[10px]">Desktop Env.</span>
+                                    <span class="text-zinc-200 font-medium break-words">${d.desktop}</span>
+                                </div>
+                            </div>
+
+                            <!-- Actions Footer -->
+                            <div class="flex items-center gap-2 pt-1">
+                                <button type="button" onclick="openDetailsModal('${d.id}')" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 text-white transition-colors cursor-pointer">
+                                    View Details
+                                </button>
+                                <a href="${d.downloadUrl || d.website}" target="_blank" rel="noopener noreferrer" title="Download ${d.name}" aria-label="Download ${d.name}" class="py-2.5 px-3 rounded-xl text-xs font-semibold border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500 hover:text-zinc-950 transition-all inline-flex items-center justify-center shrink-0">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                                </a>
+                                <button type="button" onclick="toggleCompare('${d.id}')" class="py-2.5 px-3.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer shrink-0 ${
+                                    isCompared
+                                        ? 'bg-purple-500/20 border-purple-500/60 text-purple-200'
+                                        : 'bg-zinc-900/80 border-zinc-700/80 text-zinc-300 hover:text-white hover:border-purple-500/40'
+                                }">
+                                    ${isCompared ? '✓ Added' : 'Compare'}
+                                </button>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+            } catch (err) {
+                showErrorBanner('Unable to render distributions right now. Please try resetting the view.');
+            }
+        }
+
+        // --- Details Modal ---
+        function openDetailsModal(id) {
+            const d = distros.find(item => item.id === id);
+            if (!d) {
+                showToast('Distribution details could not be found.');
+                return;
+            }
+            const isBeginner = d.category === 'Beginner';
+            const badgeClass = isBeginner
+                ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                : 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30';
+
+            const content = document.getElementById('details-modal-content');
+            content.innerHTML = `
+                <div>
+                    <div class="flex items-start justify-between gap-4 mb-5">
+                        <div class="min-w-0">
+                            <div class="flex items-center flex-wrap gap-2.5 mb-1">
+                                <h2 class="text-2xl font-extrabold text-white tracking-tight">${d.name}</h2>
+                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold border ${badgeClass}">
+                                    ${d.category}
+                                </span>
+                                ${d.pricing ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold border bg-amber-500/15 text-amber-300 border-amber-500/35">$ ${d.pricing}</span>` : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium border bg-zinc-800 text-zinc-300 border-zinc-700">100% Free</span>`}
+                            </div>
+                            <p class="font-mono text-xs text-zinc-400">Base: ${d.base}</p>
+                            ${d.pricingNote ? `<p class="text-xs text-amber-300/90 mt-2 bg-amber-500/10 border border-amber-500/20 rounded-xl px-3 py-2">${d.pricingNote}</p>` : ''}
+                        </div>
+                        <button type="button" onclick="closeDetailsModal()" class="p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer shrink-0" aria-label="Close details">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                        </button>
+                    </div>
+
+                    <!-- Why Choose This Distro -->
+                    <div class="mb-6 p-4 rounded-2xl border ${isBeginner ? 'bg-emerald-950/25 border-emerald-500/25' : 'bg-cyan-950/25 border-cyan-500/25'}">
+                        <h3 class="text-xs font-mono font-semibold uppercase tracking-wider mb-1.5 ${isBeginner ? 'text-emerald-400' : 'text-cyan-400'}">Why choose this distro?</h3>
+                        <p class="text-sm sm:text-base text-zinc-200 leading-relaxed">${d.why}</p>
+                    </div>
+
+                    <!-- Specs Strip -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6 p-4 rounded-2xl bg-obsidian/70 border border-zinc-800 font-mono text-xs">
+                        <div>
+                            <span class="block text-zinc-500 text-[10px] uppercase mb-0.5">Desktop Env.</span>
+                            <span class="text-zinc-100 font-medium break-words">${d.desktop}</span>
+                        </div>
+                        <div>
+                            <span class="block text-zinc-500 text-[10px] uppercase mb-0.5">Package Mgr</span>
+                            <span class="text-zinc-100 font-medium break-words">${d.packageManager}</span>
+                        </div>
+                        <div>
+                            <span class="block text-zinc-500 text-[10px] uppercase mb-0.5">Release Model</span>
+                            <span class="text-zinc-100 font-medium break-words">${d.releaseModel}</span>
+                        </div>
+                        <div>
+                            <span class="block text-zinc-500 text-[10px] uppercase mb-0.5">RAM Rec.</span>
+                            <span class="text-zinc-100 font-medium break-words">${d.ram}</span>
+                        </div>
+                    </div>
+
+                    <!-- Best Use Case -->
+                    <div class="mb-6">
+                        <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Best Use Case</h3>
+                        <p class="text-sm text-zinc-200 leading-relaxed">${d.bestUseCase}</p>
+                    </div>
+
+                    <!-- Pros & Cons -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                        <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/80">
+                            <h4 class="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-400 mb-2.5">Pros</h4>
+                            <ul class="space-y-2 text-xs sm:text-sm text-zinc-300">
+                                ${d.pros.map(p => `<li class="flex gap-2"><span class="text-emerald-400 font-bold">+</span><span>${p}</span></li>`).join('')}
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/80">
+                            <h4 class="text-xs font-mono font-semibold uppercase tracking-wider text-rose-400 mb-2.5">Cons / Watch Outs</h4>
+                            <ul class="space-y-2 text-xs sm:text-sm text-zinc-300">
+                                ${d.cons.map(c => `<li class="flex gap-2"><span class="text-rose-400 font-bold">−</span><span>${c}</span></li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Tags & Official Links -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-zinc-800">
+                        <div class="flex flex-wrap gap-1.5">
+                            ${d.tags.map(t => `<span class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-zinc-800 text-zinc-300">${t}</span>`).join('')}
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <a href="${d.website}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 transition-colors">
+                                Website
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                            </a>
+                            <a href="${d.downloadUrl || d.website}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-zinc-950 transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                                Download ISO
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            const modal = document.getElementById('details-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDetailsModal() {
+            const modal = document.getElementById('details-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // --- Comparison Logic ---
+        function toggleCompare(id) {
+            const idx = state.compareList.indexOf(id);
+            if (idx > -1) {
+                state.compareList.splice(idx, 1);
+            } else {
+                if (state.compareList.length >= 3) {
+                    showToast('You can compare up to 3 distributions at once.');
+                    return;
+                }
+                state.compareList.push(id);
+            }
+            updateCompareUI();
+            renderGrid();
+        }
+
+        function clearCompare() {
+            state.compareList = [];
+            updateCompareUI();
+            renderGrid();
+        }
+
+        function updateCompareUI() {
+            const count = state.compareList.length;
+            const headerBtn = document.getElementById('header-compare-btn');
+            const headerCount = document.getElementById('header-compare-count');
+            const mobileBtn = document.getElementById('mobile-compare-btn');
+            const mobileCount = document.getElementById('mobile-compare-count');
+            const dock = document.getElementById('compare-dock');
+            const pills = document.getElementById('compare-dock-pills');
+            const dockBtn = document.getElementById('dock-compare-btn');
+
+            headerCount.textContent = count;
+            mobileCount.textContent = count;
+            headerBtn.disabled = count < 2;
+            mobileBtn.disabled = count < 2;
+            dockBtn.disabled = count < 2;
+
+            if (count === 0) {
+                dock.classList.add('hidden');
+                dock.classList.remove('flex');
+                return;
+            }
+            dock.classList.remove('hidden');
+            dock.classList.add('flex');
+
+            pills.innerHTML = state.compareList.map(id => {
+                const d = distros.find(item => item.id === id);
+                if (!d) return '';
+                return `
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-800 border border-zinc-700 text-xs font-medium text-white shrink-0">
+                        ${d.name}
+                        <button type="button" onclick="toggleCompare('${d.id}')" class="text-zinc-400 hover:text-white cursor-pointer" aria-label="Remove ${d.name}">×</button>
+                    </span>
+                `;
+            }).join('');
+        }
+
+        function openCompareModal() {
+            if (state.compareList.length < 2) {
+                showToast('Select at least 2 distributions to compare.');
+                return;
+            }
+            const selected = state.compareList.map(id => distros.find(d => d.id === id));
+            const rows = [
+                { label: 'Skill Level', render: d => `<span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold border ${d.category === 'Beginner' ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' : 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30'}">${d.category}</span>` },
+                { label: 'Pricing', render: d => d.pricing ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold border bg-amber-500/15 text-amber-300 border-amber-500/35">$ ${d.pricing}</span>` : `<span class="font-mono text-xs text-zinc-300">100% Free</span>` },
+                { label: 'Why this distro?', render: d => `<span class="text-xs text-zinc-200 leading-relaxed">${d.why}</span>` },
+                { label: 'Base', render: d => `<span class="font-mono text-xs text-zinc-200">${d.base}</span>` },
+                { label: 'Package Mgr', render: d => `<span class="font-mono text-xs text-zinc-200">${d.packageManager}</span>` },
+                { label: 'Release Model', render: d => `<span class="font-mono text-xs text-zinc-200">${d.releaseModel}</span>` },
+                { label: 'Desktop Env.', render: d => `<span class="text-xs text-zinc-200">${d.desktop}</span>` },
+                { label: 'RAM Rec.', render: d => `<span class="font-mono text-xs text-zinc-200">${d.ram}</span>` },
+                { label: 'Best Use Case', render: d => `<span class="text-xs text-zinc-300 leading-relaxed">${d.bestUseCase}</span>` },
+                { label: 'Top Pros', render: d => `<ul class="space-y-1.5 text-xs text-zinc-300">${d.pros.slice(0, 3).map(p => `<li class="flex gap-1.5"><span class="text-emerald-400">+</span><span>${p}</span></li>`).join('')}</ul>` },
+                { label: 'Watch Outs', render: d => `<ul class="space-y-1.5 text-xs text-zinc-300">${d.cons.map(c => `<li class="flex gap-1.5"><span class="text-rose-400">−</span><span>${c}</span></li>`).join('')}</ul>` },
+                { label: 'Download', render: d => `<a href="${d.downloadUrl || d.website}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500 hover:text-zinc-950 transition-colors">Download ↗</a>` },
+                { label: 'Website', render: d => `<a href="${d.website}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-purple-300 hover:text-purple-200 underline underline-offset-4">Official Site ↗</a>` }
+            ];
+
+            const tableHtml = `
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-zinc-800">
+                            <th class="py-3 pr-4 text-[11px] font-mono uppercase tracking-wider text-zinc-500 w-36">Feature</th>
+                            ${selected.map(d => `<th class="py-3 px-4 text-base font-bold text-white min-w-[200px]">${d.name}</th>`).join('')}
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-zinc-800/70">
+                        ${rows.map(row => `
+                            <tr>
+                                <td class="py-3.5 pr-4 text-xs font-mono text-zinc-400 align-top">${row.label}</td>
+                                ${selected.map(d => `<td class="py-3.5 px-4 align-top">${row.render(d)}</td>`).join('')}
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+
+            document.getElementById('compare-table-container').innerHTML = tableHtml;
+            const modal = document.getElementById('compare-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCompareModal() {
+            const modal = document.getElementById('compare-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function openTermsModal() {
+            const modal = document.getElementById('terms-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeTermsModal() {
+            const modal = document.getElementById('terms-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // --- Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('search-input');
+            const clearBtn = document.getElementById('clear-search-btn');
+
+            searchInput.addEventListener('input', (e) => {
+                state.search = e.target.value.trim().toLowerCase();
+                clearBtn.classList.toggle('hidden', state.search === '');
+                renderGrid();
+            });
+
+            // Close modals & mobile menu on Escape
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeDetailsModal();
+                    closeCompareModal();
+                    closeTermsModal();
+                    closeMobileMenu();
+                }
+            });
+
+            // Basic hash routing for custom 404 fallback
+            const hash = window.location.hash;
+            if (hash && hash !== '#' && !hash.startsWith('#distro-')) {
+                state.notFoundPath = hash;
+            }
+
+            window.addEventListener('error', () => {
+                showErrorBanner('A client-side error occurred. You can reset the view to recover.');
+            });
+
+            // Initial counts
+            const beginnerCount = distros.filter(d => d.category === 'Beginner').length;
+            const expertCount = distros.filter(d => d.category === 'Expert').length;
+            document.getElementById('total-count-badge').textContent = `${distros.length} Distros`;
+            document.getElementById('count-all').textContent = distros.length;
+            document.getElementById('count-beginner').textContent = beginnerCount;
+            document.getElementById('count-expert').textContent = expertCount;
+            document.getElementById('mobile-count-all').textContent = distros.length;
+            document.getElementById('mobile-count-beginner').textContent = beginnerCount;
+            document.getElementById('mobile-count-expert').textContent = expertCount;
+
+            renderGrid();
+        });
+    </script>
+</body>
+</html>
